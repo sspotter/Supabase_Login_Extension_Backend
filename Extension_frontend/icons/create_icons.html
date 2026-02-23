@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Icons</title>
+</head>
+
+<body>
+    <h2>Right-click each icon and "Save image as..." to the icons folder</h2>
+    <p>icon16.png:</p>
+    <canvas id="c16" width="16" height="16"></canvas>
+    <p>icon48.png:</p>
+    <canvas id="c48" width="48" height="48"></canvas>
+    <p>icon128.png:</p>
+    <canvas id="c128" width="128" height="128"></canvas>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const s = canvas.width;
+
+            // Gradient background
+            const grad = ctx.createLinearGradient(0, 0, s, s);
+            grad.addColorStop(0, '#6c5ce7');
+            grad.addColorStop(1, '#a29bfe');
+
+            // Rounded rect
+            const r = s * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(s - r, 0);
+            ctx.quadraticCurveTo(s, 0, s, r);
+            ctx.lineTo(s, s - r);
+            ctx.quadraticCurveTo(s, s, s - r, s);
+            ctx.lineTo(r, s);
+            ctx.quadraticCurveTo(0, s, 0, s - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Shield icon
+            ctx.strokeStyle = '#fff';
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = s * 0.05;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const cx = s / 2;
+            const cy = s * 0.48;
+            const sw = s * 0.28;
+            const sh = s * 0.35;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - sh / 2);
+            ctx.lineTo(cx + sw / 2, cy - sh / 3);
+            ctx.lineTo(cx + sw / 2, cy + sh / 6);
+            ctx.quadraticCurveTo(cx + sw / 4, cy + sh / 2, cx, cy + sh / 2);
+            ctx.quadraticCurveTo(cx - sw / 4, cy + sh / 2, cx - sw / 2, cy + sh / 6);
+            ctx.lineTo(cx - sw / 2, cy - sh / 3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Checkmark inside shield
+            if (s >= 48) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = s * 0.04;
+                ctx.moveTo(cx - sw * 0.15, cy + sh * 0.05);
+                ctx.lineTo(cx - sw * 0.02, cy + sh * 0.18);
+                ctx.lineTo(cx + sw * 0.18, cy - sh * 0.08);
+                ctx.stroke();
+            }
+        }
+
+        drawIcon(document.getElementById('c16'));
+        drawIcon(document.getElementById('c48'));
+        drawIcon(document.getElementById('c128'));
+
+        // Auto-download
+        ['c16', 'c48', 'c128'].forEach(id => {
+            const canvas = document.getElementById(id);
+            const size = canvas.width;
+            const link = document.createElement('a');
+            link.download = 'icon' + size + '.png';
+            link.href = canvas.toDataURL('image/png');
+            // Auto-trigger download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    </script>
+</body>
+
+</html>
